@@ -10,11 +10,14 @@
 }
 
 /* ✅ Box-sizing global */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   height: 100%;
@@ -22,7 +25,7 @@ html, body {
 
 body {
   display: grid;
-  grid-template-columns: var(--spacing) repeat(4, minmax(200px, 1fr)) var(--spacing); /* ✅ flexible */
+  grid-template-columns: var(--spacing) repeat(4, minmax(200px, 1fr)) var(--spacing);
   grid-template-rows: auto auto auto auto auto auto;
   grid-template-areas:
     ". header header header header ."
@@ -57,20 +60,22 @@ header p {
   margin-bottom: 0;
 }
 
-.school {
-  grid-area: school;
-  background-image: url(https://images03.nicepage.com/c461c07a441a5d220e8feb1a/d8ce469044b958508f4bdbab/blueschoolbackpackwithessentialsupplies_232148207678.jpg);
+.school, .student, .time, .alumni {
+  /* ✅ Nueva propiedad: Altura mínima para que las imágenes de fondo se muestren */
+  min-height: 250px; 
   background-size: cover;
   background-position: center;
   border: var(--border);
 }
 
+.school {
+  grid-area: school;
+  background-image: url(https://images03.nicepage.com/c461c07a441a5d220e8feb1a/d8ce469044b958508f4bdbab/blueschoolbackpackwithessentialsupplies_232148207678.jpg);
+}
+
 .student {
   grid-area: student;
   background-image: url(https://images03.nicepage.com/c461c07a441a5d220e8feb1a/9e4ce16148dd5cbeb1065410/89f80abe-6acd-d8dc-a341-3e571206975b.jpg);
-  background-size: cover;
-  background-position: center;
-  border: var(--border);
 }
 
 main {
@@ -92,17 +97,11 @@ main h2 {
 .time {
   grid-area: time;
   background-image: url(https://images03.nicepage.com/c461c07a441a5d220e8feb1a/773a5aa425b1502aaac14708/f2b45624-c8f6-3aa0-0ee4-58adda3c89b0.jpg);
-  background-size: cover;
-  background-position: center;
-  border: var(--border);
 }
 
 .alumni {
   grid-area: alumni;
   background-image: url(https://images03.nicepage.com/c461c07a441a5d220e8feb1a/89993ff69c3e5244ad2bf1ba/blondestudentgirlissmilingholdingfoldernotebookherhandsuniversitybackground_101969664.jpg);
-  background-size: cover;
-  background-position: center;
-  border: var(--border);
 }
 
 footer {
@@ -137,7 +136,6 @@ footer button {
   transition: background-color 0.3s ease;
 }
 
-/* ✅ corregido: ya no usa darken() */
 footer button:hover {
   background-color: var(--blue-dark);
 }
@@ -155,7 +153,7 @@ footer button:hover {
       ". school student alumni ."
       ". main main main ."
       ". time alumni alumni ."
-      ". footer footer footer ."; /* ✅ corregido: sin huecos rotos */
+      ". footer footer footer .";
     gap: calc(var(--spacing) / 2);
   }
 }
@@ -163,7 +161,7 @@ footer button:hover {
 @media (max-width: 768px) {
   body {
     grid-template-columns: var(--spacing) 1fr var(--spacing);
-    grid-template-rows: auto auto auto auto auto auto auto auto;
+    grid-template-rows: auto auto auto auto auto auto auto;
     grid-template-areas:
       ". header ."
       ". school ."
@@ -207,9 +205,16 @@ footer button:hover {
     gap: calc(var(--spacing) / 3);
   }
 
-  /* ✅ padding reducido para móvil */
-  header, main, footer, .school, .student, .time, .alumni {
+  header,
+  main,
+  footer {
     padding: 10px;
+    border: none;
+  }
+
+  /* ✅ Altura ajustada para móviles */
+  .school, .student, .time, .alumni {
+    min-height: 200px;
     border: none;
   }
 
